@@ -18,46 +18,25 @@
     --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--sans);
-    line-height: 1.6;
-  }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.6; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 0 24px; }
 
   header { text-align: center; padding: 72px 0 40px; }
   .tick { width: 1px; height: 56px; background: var(--line); margin: 0 auto 40px; }
   h1 {
-    font-family: var(--serif);
-    font-weight: 400;
-    text-transform: uppercase;
-    font-size: clamp(2.6rem, 8vw, 5.2rem);
-    line-height: 1.04;
-    letter-spacing: 0.01em;
-    margin: 0;
+    font-family: var(--serif); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(2.6rem, 8vw, 5.2rem); line-height: 1.04; letter-spacing: 0.01em; margin: 0;
   }
   .rule { width: min(300px, 60%); height: 1px; background: var(--line); margin: 32px auto; }
   .sub {
-    font-family: var(--serif);
-    text-transform: uppercase;
-    font-size: clamp(1rem, 2.6vw, 1.35rem);
-    line-height: 1.35;
-    margin: 0 auto;
-    max-width: 24ch;
+    font-family: var(--serif); text-transform: uppercase;
+    font-size: clamp(1rem, 2.6vw, 1.35rem); line-height: 1.35; margin: 0 auto; max-width: 24ch;
   }
 
   .actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 8px 0 48px; }
   .btn {
-    display: inline-block;
-    padding: 12px 24px;
-    border: 1px solid var(--ink);
-    font: 500 0.95rem var(--sans);
-    text-decoration: none;
-    color: var(--ink);
-    background: transparent;
+    display: inline-block; padding: 12px 24px; border: 1px solid var(--ink);
+    font: 500 0.95rem var(--sans); text-decoration: none; color: var(--ink); background: transparent;
     transition: background-color .15s, color .15s;
   }
   .btn.primary { background: var(--ink); color: var(--bg); }
@@ -65,20 +44,21 @@
   .btn.primary:hover { background: transparent; color: var(--ink); }
   .btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-  .viewer { border: 1px solid var(--line); background: #fff; }
-  .viewer object { display: block; width: 100%; height: min(88vh, 1100px); }
-  .fallback { padding: 40px 24px; text-align: center; }
-
-  .mobile-note { display: none; }
-  @media (max-width: 700px) {
-    header { padding-top: 48px; }
-    .viewer { display: none; }
-    .mobile-note { display: block; text-align: center; color: var(--muted); font-size: 0.95rem; margin: -24px auto 48px; max-width: 34ch; }
+  .pages { max-width: 720px; margin: 0 auto; display: grid; gap: 28px; }
+  .pages img {
+    display: block; width: 100%; height: auto;
+    border: 1px solid rgba(43, 45, 49, .25); background: var(--bg);
   }
 
   footer { padding: 48px 0 64px; }
   footer .rule-full { height: 1px; background: var(--line); margin-bottom: 20px; }
-  footer p { font-size: 0.85rem; font-style: italic; font-weight: 500; color: var(--ink); margin: 0; max-width: 80ch; }
+  footer p { font-size: 0.85rem; font-style: italic; font-weight: 500; margin: 0; max-width: 80ch; }
+
+  @media (max-width: 700px) {
+    header { padding-top: 48px; }
+    .wrap { padding: 0 16px; }
+    .pages { gap: 16px; }
+  }
 </style>
 </head>
 <body>
@@ -92,19 +72,21 @@
 
 <main class="wrap">
   <div class="actions">
-    <a class="btn primary" href="guia-inteligencia-emocional.pdf" target="_blank" rel="noopener">Abrir o guia</a>
-    <a class="btn" href="guia-inteligencia-emocional.pdf" download>Baixar PDF</a>
+    <a class="btn primary" href="guia-inteligencia-emocional.pdf" download>Baixar PDF</a>
+    <a class="btn" href="guia-inteligencia-emocional.pdf" target="_blank" rel="noopener">Abrir em nova aba</a>
   </div>
 
-  <p class="mobile-note">Toque em “Abrir o guia” para ler no seu celular.</p>
-
-  <div class="viewer">
-    <object data="guia-inteligencia-emocional.pdf#view=FitH" type="application/pdf" aria-label="Guia em PDF">
-      <div class="fallback">
-        <p>Seu navegador não exibiu o PDF nesta página.</p>
-        <a class="btn primary" href="guia-inteligencia-emocional.pdf" target="_blank" rel="noopener">Abrir o guia</a>
-      </div>
-    </object>
+  <div class="pages">
+    <img src="paginas/pagina-01.webp" width="1225" height="1915" alt="Capa: Entre a pressão e a decisão — um guia prático de inteligência emocional para policiais e militares">
+    <img src="paginas/pagina-02.webp" width="1225" height="1915" alt="Sumário">
+    <img src="paginas/pagina-03.webp" width="1225" height="1915" alt="Capítulo 1 — Antes de tudo: você também sente" loading="lazy">
+    <img src="paginas/pagina-04.webp" width="1225" height="1915" alt="Capítulo 1 (continuação) — O corpo também comunica e exercício de observação" loading="lazy">
+    <img src="paginas/pagina-05.webp" width="1225" height="1915" alt="Capítulo 2 — Inteligência emocional na rotina policial" loading="lazy">
+    <img src="paginas/pagina-06.webp" width="1225" height="1915" alt="Capítulo 3 — Entre a pressão e a decisão" loading="lazy">
+    <img src="paginas/pagina-07.webp" width="1225" height="1915" alt="Estratégias para lidar com a pressão" loading="lazy">
+    <img src="paginas/pagina-08.webp" width="1225" height="1915" alt="Capítulo 4 — Depois da ocorrência: cuide também do que permanece" loading="lazy">
+    <img src="paginas/pagina-09.webp" width="1225" height="1915" alt="Capítulo 5 — Conclusão" loading="lazy">
+    <img src="paginas/pagina-10.webp" width="1225" height="1915" alt="Referências" loading="lazy">
   </div>
 </main>
 
